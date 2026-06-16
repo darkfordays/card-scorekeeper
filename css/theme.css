@@ -1,0 +1,66 @@
+/* theme.css — design tokens. The shared palette/scale every other stylesheet uses.
+   Card-table felt + warm gold + crisp white cards. */
+
+:root {
+  /* Surface / background */
+  --felt-1: #0b3d2e;
+  --felt-2: #135c43;
+  --felt-3: #1c7a59;
+  --bg: radial-gradient(circle at 50% -10%, var(--felt-3), var(--felt-1) 70%);
+
+  --surface: #ffffff;
+  --surface-2: #f5f7f6;
+  --surface-glass: rgba(255, 255, 255, 0.08);
+  --border: rgba(255, 255, 255, 0.16);
+  --border-solid: #e4e9e7;
+
+  /* Ink */
+  --ink: #15211c;
+  --ink-soft: #51635c;
+  --ink-invert: #f4fbf8;
+  --ink-invert-soft: rgba(244, 251, 248, 0.72);
+
+  /* Accents */
+  --gold: #f5b301;
+  --gold-deep: #d99800;
+  --ruby: #e63946;       /* hearts / diamonds */
+  --spade: #1d3557;
+  --good: #2a9d8f;
+  --bad: #e63946;
+
+  /* Rank medals */
+  --gold-medal: #f6c453;
+  --silver-medal: #cbd5d1;
+  --bronze-medal: #d8915a;
+
+  /* Radius */
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 22px;
+  --r-pill: 999px;
+
+  /* Shadow */
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.18);
+  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.25);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.35);
+
+  /* Spacing scale */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+
+  /* Type */
+  --font: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --fw-normal: 400;
+  --fw-medium: 500;
+  --fw-bold: 600;
+  --fw-black: 800;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --speed: 0.28s;
+}

@@ -1,0 +1,307 @@
+/* components-game.css — round entry, scoreboard, standings, winner, empty state. */
+
+/* ============================================================
+   ROUND ENTRY
+   ============================================================ */
+.round-entry {
+  border-top: 3px solid var(--gold);
+}
+
+.round-entry__title {
+  font-size: 1.1rem;
+  font-weight: var(--fw-bold);
+  margin-bottom: var(--s-4);
+}
+
+.round-entry__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: var(--s-3);
+  margin-bottom: var(--s-4);
+}
+
+.round-entry__player {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+}
+
+.round-entry__label {
+  font-size: 0.78rem;
+  font-weight: var(--fw-medium);
+  color: var(--ink-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.round-entry__input {
+  width: 100%;
+  min-height: 52px;
+  padding: var(--s-2) var(--s-3);
+  text-align: center;
+  font-size: 1.25rem;
+  font-weight: var(--fw-bold);
+  font-variant-numeric: tabular-nums;
+  background: var(--surface);
+  border: 1.5px solid var(--border-solid);
+  border-radius: var(--r-sm);
+  color: var(--ink);
+  transition: border-color var(--speed) var(--ease),
+    box-shadow var(--speed) var(--ease);
+}
+
+.round-entry__input:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(245, 179, 1, 0.25);
+}
+
+.round-entry__hint {
+  font-size: 0.72rem;
+  color: var(--ink-soft);
+}
+
+.round-entry__error {
+  font-size: 0.78rem;
+  font-weight: var(--fw-medium);
+  color: var(--bad);
+  min-height: 1em;
+}
+
+.round-entry__error:empty {
+  display: none;
+}
+
+.round-entry__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  flex-wrap: wrap;
+}
+
+/* ============================================================
+   SCOREBOARD
+   ============================================================ */
+.scoreboard__title {
+  font-size: 1.1rem;
+  font-weight: var(--fw-bold);
+  margin-bottom: var(--s-4);
+}
+
+.scoreboard__scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: var(--r-sm);
+}
+
+.scoreboard__table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: max-content;
+}
+
+.scoreboard__head {
+  padding: var(--s-2) var(--s-3);
+  font-size: 0.78rem;
+  font-weight: var(--fw-bold);
+  color: var(--ink-soft);
+  text-align: center;
+  border-bottom: 2px solid var(--border-solid);
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  white-space: nowrap;
+}
+
+.scoreboard__cell {
+  padding: var(--s-2) var(--s-3);
+  text-align: center;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  border-bottom: 1px solid var(--border-solid);
+  white-space: nowrap;
+}
+
+.scoreboard__rlabel {
+  text-align: left;
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+  font-weight: var(--fw-medium);
+}
+
+.scoreboard__delete {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--r-pill);
+  font-size: 0.85rem;
+  line-height: 1;
+  color: var(--ink-soft);
+  background: transparent;
+  transition: background var(--speed) var(--ease), color var(--speed) var(--ease);
+}
+
+.scoreboard__delete:hover {
+  background: var(--bad);
+  color: var(--ink-invert);
+}
+
+.scoreboard__total-row .scoreboard__cell {
+  font-weight: var(--fw-black);
+  border-top: 2px solid var(--ink);
+  border-bottom: none;
+  background: var(--surface-2);
+}
+
+.scoreboard__total {
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--fw-black);
+}
+
+.scoreboard__leader {
+  color: var(--gold-deep);
+  background: rgba(245, 179, 1, 0.1) !important;
+}
+
+/* ============================================================
+   STANDINGS
+   ============================================================ */
+.standings__title {
+  font-size: 1.1rem;
+  font-weight: var(--fw-bold);
+  margin-bottom: var(--s-4);
+}
+
+.standings__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.standee {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  transition: transform var(--speed) var(--ease),
+    box-shadow var(--speed) var(--ease);
+}
+
+.standee--leader {
+  background: linear-gradient(
+    135deg,
+    rgba(245, 179, 1, 0.18),
+    rgba(217, 152, 0, 0.08)
+  );
+  box-shadow: var(--shadow-md);
+  transform: scale(1.02);
+  border: 1px solid rgba(245, 179, 1, 0.4);
+}
+
+.standee__rank {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: var(--r-pill);
+  font-size: 0.85rem;
+  font-weight: var(--fw-bold);
+  background: var(--surface);
+  color: var(--ink-soft);
+}
+
+.standee__medal {
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.standee__name {
+  flex: 1 1 auto;
+  font-weight: var(--fw-bold);
+  color: var(--ink);
+}
+
+.standee__total {
+  font-weight: var(--fw-black);
+  font-variant-numeric: tabular-nums;
+  font-size: 1.05rem;
+  color: var(--ink);
+}
+
+/* ============================================================
+   WINNER
+   ============================================================ */
+.winner {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  background: linear-gradient(135deg, var(--gold), var(--gold-deep));
+  color: var(--ink);
+}
+
+.winner__crown {
+  font-size: 3.5rem;
+  line-height: 1;
+}
+
+.winner__name {
+  font-size: 2rem;
+  font-weight: var(--fw-black);
+  margin-top: var(--s-2);
+  color: var(--ink);
+}
+
+.winner__sub {
+  font-size: 0.95rem;
+  color: rgba(21, 33, 28, 0.7);
+  margin-top: var(--s-1);
+}
+
+.winner__confetti {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.winner__actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-3);
+  flex-wrap: wrap;
+  margin-top: var(--s-5);
+  position: relative;
+  z-index: 1;
+}
+
+/* ============================================================
+   EMPTY STATE
+   ============================================================ */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--s-2);
+  padding: var(--s-6) var(--s-4);
+  color: var(--ink-soft);
+}
+
+.empty__icon {
+  font-size: 3rem;
+  opacity: 0.35;
+}
+
+.empty__text {
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  max-width: 36ch;
+}

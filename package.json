@@ -1,0 +1,11 @@
+{
+  "name": "card-scorekeeper",
+  "version": "1.0.0",
+  "description": "A pretty offline score keeper for card games.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "serve": "npx --yes serve -l 5173 ."
+  },
+  "license": "MIT"
+}

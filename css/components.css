@@ -1,0 +1,200 @@
+/* components.css — every visual component for the score keeper.
+   White card panels floating on green felt, warm gold accents. */
+
+/* ============================================================
+   GENERIC
+   ============================================================ */
+.card {
+  background: var(--surface);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-md);
+  padding: var(--s-5);
+  color: var(--ink);
+}
+
+.panel {
+  background: var(--surface-2);
+  border-radius: var(--r-md);
+  padding: var(--s-4);
+  border: 1px solid var(--border-solid);
+}
+
+.muted {
+  color: var(--ink-soft);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  padding: 2px var(--s-2);
+  font-size: 0.72rem;
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.02em;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--ink-soft);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  padding: var(--s-1) var(--s-3);
+  font-size: 0.8rem;
+  font-weight: var(--fw-medium);
+  border-radius: var(--r-pill);
+  background: var(--surface-2);
+  color: var(--ink-soft);
+}
+
+.title {
+  font-size: 1.5rem;
+  font-weight: var(--fw-black);
+  color: var(--ink);
+  line-height: 1.15;
+}
+
+.subtitle {
+  font-size: 0.95rem;
+  font-weight: var(--fw-normal);
+  color: var(--ink-soft);
+}
+
+.section-title {
+  font-size: 1.1rem;
+  font-weight: var(--fw-bold);
+  color: var(--ink);
+  margin-bottom: var(--s-3);
+}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  min-height: 44px;
+  padding: var(--s-3) var(--s-5);
+  border: none;
+  border-radius: var(--r-pill);
+  font-size: 0.95rem;
+  font-weight: var(--fw-bold);
+  line-height: 1;
+  color: var(--ink);
+  background: var(--surface-2);
+  cursor: pointer;
+  transition: transform var(--speed) var(--ease),
+    box-shadow var(--speed) var(--ease), background var(--speed) var(--ease),
+    opacity var(--speed) var(--ease);
+  user-select: none;
+  white-space: nowrap;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn--primary,
+.btn--gold {
+  background: linear-gradient(135deg, var(--gold), var(--gold-deep));
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn--primary:hover,
+.btn--gold:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.btn--ghost {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--ink-invert);
+}
+
+.btn--ghost:hover {
+  background: var(--surface-glass);
+}
+
+.btn--danger {
+  background: var(--bad);
+  color: var(--ink-invert);
+}
+
+.btn--sm {
+  min-height: 36px;
+  padding: var(--s-2) var(--s-4);
+  font-size: 0.85rem;
+}
+
+.btn--icon {
+  min-height: 44px;
+  min-width: 44px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: var(--r-pill);
+}
+
+.btn--icon.btn--sm {
+  min-height: 36px;
+  min-width: 36px;
+  width: 36px;
+  height: 36px;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ============================================================
+   INPUTS
+   ============================================================ */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.label {
+  font-size: 0.78rem;
+  font-weight: var(--fw-medium);
+  color: var(--ink-soft);
+  letter-spacing: 0.01em;
+}
+
+.input {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--s-3) var(--s-4);
+  background: var(--surface);
+  border: 1.5px solid var(--border-solid);
+  border-radius: var(--r-sm);
+  font-size: 0.95rem;
+  color: var(--ink);
+  transition: border-color var(--speed) var(--ease),
+    box-shadow var(--speed) var(--ease);
+}
+
+.input::placeholder {
+  color: var(--ink-soft);
+  opacity: 0.7;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(245, 179, 1, 0.25);
+}
+
